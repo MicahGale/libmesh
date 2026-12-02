@@ -139,9 +139,9 @@ void lagrange_nodal_soln(const Elem * elem,
               libmesh_assert_equal_to (nodal_soln.size(), 16);
 
               //Lagrange-1 values at +/- 1/3
-              constexpr Real a = 2./3., b = 1./3.;
+              constexpr Real a = Real(2.)/3., b = Real(1.)/3.;
               //product of Lagrange-1 values at (+/-1/3, +/-1/3)
-              constexpr Real c = 4./9., d = 2./9., e = 1./9.;
+              constexpr Real c = Real(4.)/9., d = Real(2.)/9., e = Real(1.)/9.;
 
 
               nodal_soln[0] = elem_soln[0];
@@ -582,7 +582,6 @@ unsigned int lagrange_n_dofs(const ElemType t, const Elem * e, const Order o)
 
           case QUAD9:
           case QUADSHELL9:
-          case QUAD16:
             return 9;
 
           case TET10:

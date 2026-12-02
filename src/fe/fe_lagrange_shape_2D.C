@@ -586,16 +586,21 @@ Real fe_lagrange_2D_shape(const ElemType type,
               const Real xi  = p(0);
               const Real eta = p(1);
 
-              // 1D cubic Lagrange shape functions, nodes at -1, +1, -1/3, +1/3
-              const Real xi0  = -9./16.*(xi -1.)*(xi +1./3.)*(xi -1./3.);  // node at xi=-1
-              const Real xi1  =  9./16.*(xi +1.)*(xi +1./3.)*(xi -1./3.);  // node at xi=+1
-              const Real xi2  = 27./16.*(xi +1.)*(xi -1.)*(xi -1./3.);     // node at xi=-1/3
-              const Real xi3  = -27./16.*(xi +1.)*(xi -1.)*(xi +1./3.);    // node at xi=+1/3
+              constexpr Real t = Real(1.) /3.;
+              constexpr Real n_st = Real(9.) / 16.;
+              constexpr Real ts_st = Real(27.) / 16.;
+              constexpr  Real one = Real(1.);
 
-              const Real eta0 = -9./16.*(eta-1.)*(eta+1./3.)*(eta-1./3.);  // node at eta=-1
-              const Real eta1 =  9./16.*(eta+1.)*(eta+1./3.)*(eta-1./3.);  // node at eta=+1
-              const Real eta2 = 27./16.*(eta+1.)*(eta-1.)*(eta-1./3.);     // node at eta=-1/3
-              const Real eta3 = -27./16.*(eta+1.)*(eta-1.)*(eta+1./3.);    // node at eta=+1/3
+              // 1D cubic Lagrange shape functions, nodes at -1, +1, -1/3, +1/3
+              const Real xi0  = -n_st*(xi - one)*(xi + t)*(xi - t);  // node at xi=-1
+              const Real xi1  =  n_st*(xi + one)*(xi + t)*(xi - t);  // node at xi=+1
+              const Real xi2  =  ts_st*(xi + one)*(xi - one)*(xi - t);     // node at xi=-1/3
+              const Real xi3  = -ts+st*(xi + one)*(xi - one)*(xi + t);    // node at xi=+1/3
+
+              const Real eta0 = -n_st*(eta - one)*(eta + t)*(eta - t);  // node at eta=-1
+              const Real eta1 =  n_st*(eta + one)*(eta + t)*(eta - t);  // node at eta=+1
+              const Real eta2 = ts_st*(eta + one)*(eta - one)*(eta - t);     // node at eta=-1/3
+              const Real eta3 = -ts_st*(eta + one)*(eta - 1)*(eta + t);    // node at eta=+1/3
 
               libmesh_assert_less (i, 16);
 

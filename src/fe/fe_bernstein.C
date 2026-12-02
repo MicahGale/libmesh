@@ -125,17 +125,19 @@ unsigned int BERNSTEIN_n_dofs(const ElemType t, const Order o)
         else if (o == 2)
           return 8;
         else
-          libmesh_error_msg("ERROR: Invalid Order " << Utility::enum_to_string(o) << " selected for BERNSTEIN FE family!");
+          libmesh_error_msg("ERROR: Invalid Order " << Utility::enum_to_string(o) << " selected for BERNSTEIN FE family on QUAD8!");
       }
     case QUAD9:
     case QUADSHELL9:
       return ((o+1)*(o+1));
     case QUAD16:
       {
+        if (o == 1)
+          return 4;
         if (o == 3)
           return 16;
         else
-          libmesh_error_msg("ERROR: Invalid Order " << Utility::enum_to_string(o) << " selected for BERNSTEIN FE family!");
+          libmesh_error_msg("ERROR: Invalid Order " << Utility::enum_to_string(o) << " selected for BERNSTEIN FE family on QUAD16!");
       }
 
     case HEX8:
@@ -148,7 +150,7 @@ unsigned int BERNSTEIN_n_dofs(const ElemType t, const Order o)
         else if (o == 2)
           return 20;
         else
-          libmesh_error_msg("ERROR: Invalid Order " << Utility::enum_to_string(o) << " selected for BERNSTEIN FE family!");
+          libmesh_error_msg("ERROR: Invalid Order " << Utility::enum_to_string(o) << " selected for BERNSTEIN FE family on HEX20!");
       }
     case HEX27:
       return ((o+1)*(o+1)*(o+1));
