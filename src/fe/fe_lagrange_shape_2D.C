@@ -595,7 +595,7 @@ Real fe_lagrange_2D_shape(const ElemType type,
               const Real xi0  = -n_st*(xi - one)*(xi + t)*(xi - t);  // node at xi=-1
               const Real xi1  =  n_st*(xi + one)*(xi + t)*(xi - t);  // node at xi=+1
               const Real xi2  =  ts_st*(xi + one)*(xi - one)*(xi - t);     // node at xi=-1/3
-              const Real xi3  = -ts+st*(xi + one)*(xi - one)*(xi + t);    // node at xi=+1/3
+              const Real xi3  = -ts_st*(xi + one)*(xi - one)*(xi + t);    // node at xi=+1/3
 
               const Real eta0 = -n_st*(eta - one)*(eta + t)*(eta - t);  // node at eta=-1
               const Real eta1 =  n_st*(eta + one)*(eta + t)*(eta - t);  // node at eta=+1
